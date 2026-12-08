@@ -37,6 +37,12 @@ MUST_KEEP = [b"PreferencesMenu"]
 # 扩容条目（中文更长，写入 .rsrc 空档）：英文 -> 预期中文前缀
 GROWN_HINT = ["运行出口节点", "退出"]
 
+# 上游改长后补丁器按重叠保护正确拒绝、因此预期「不落位」的条目。
+# 1.106.0 起官方把 "Connection State" 改成了 "Connection State: ..." 更长字面量，
+# 与相邻常量共用字节；强行替换会破坏反查（同 140 条 Stopped 事故）。
+# build.py 会把它记成 REJECT 并跳过，这里同步放行，避免 CI 误判为坏产物。
+ALLOW_MISSING = {"Connection State"}
+
 
 class PE(object):
     def __init__(self, data):
@@ -181,6 +187,8 @@ def main(argv):
             j = orig.find(b, j + 1)
         if hit:
             n_ok += 1
+        elif en in ALLOW_MISSING:
+            print("  [SKIP] 上游已改长、按重叠保护有意跳过: %r" % en)
         else:
             print("  [FAIL] 未找到替换结果: %r -> %r" % (en, z))
             fails.append("未落位: %r" % en)
