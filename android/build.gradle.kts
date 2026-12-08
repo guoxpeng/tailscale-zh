@@ -16,24 +16,18 @@ repositories {
 kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_17 } }
 
 android {
-  val androidApiLevel = providers.gradleProperty("androidApiLevel").get().toInt()
-
   ndkVersion = "23.1.7779620"
-  compileSdk = androidApiLevel
+  compileSdk = providers.gradleProperty("androidCompileSdk").get().toInt()
 
   defaultConfig {
     minSdk = 26
-    targetSdk = androidApiLevel
+    targetSdk = providers.gradleProperty("androidApiLevel").get().toInt()
 
-    // 汉化版固定版本号（不用上游按构建时间计算的 versionCode / tailscale.version），
-    // 发版时手动改这两行；android-release.yml 从这里读取 versionName 作为 Release 标签。
-    // versionCode 必须单调递增，否则无法覆盖安装升级。
-    versionCode = 110400107
-    versionName = "1.104.7"
+    versionCode = 110600104
+    versionName = "1.106.4"
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
     ndk {
-      // slimBuild=true 时只打 arm64（手机用），否则打全架构
       if (project.hasProperty("slimBuild")) {
         abiFilters += listOf("arm64-v8a")
       } else {
@@ -63,8 +57,6 @@ android {
   flavorDimensions += "version"
   namespace = "com.tailscale.ipn"
 
-  // 用仓库里固定的调试密钥签名（CI 会把 .ci/android-debug.keystore 拷到这里），
-  // 保证各版本签名一致、可以直接覆盖安装升级。
   signingConfigs {
     getByName("debug") {
       storeFile = file("${System.getProperty("user.home")}/.android/debug.keystore")
@@ -96,7 +88,6 @@ android {
 dependencies {
   // Android dependencies.
   implementation(libs.androidx.fragment)
-  // 内置浏览器 BuiltInBrowserActivity 继承 AppCompatActivity，显式声明依赖。
   implementation(libs.androidx.appcompat)
   implementation(libs.androidx.core)
   implementation(libs.androidx.coreKtx)
@@ -108,7 +99,6 @@ dependencies {
   // Kotlin dependencies.
   implementation(libs.kotlinx.serialization.json)
   implementation(libs.kotlinx.coroutines.core)
-  implementation(libs.androidx.room.ktx)
   runtimeOnly(libs.kotlinx.coroutines.android)
   implementation(libs.kotlin.stdlib)
   implementation(libs.kotlin.reflect)
@@ -121,9 +111,8 @@ dependencies {
   debugImplementation(libs.androidx.compose.ui.tooling)
   implementation(libs.androidx.compose.ui.toolingPreview)
   implementation(libs.androidx.lifecycle.viewmodel.ktx)
+  implementation(libs.androidx.lifecycle.runtime.compose)
   implementation(libs.androidx.activity.compose)
-  implementation(libs.accompanist.permissions)
-  implementation(libs.accompanist.systemuicontroller)
   implementation(libs.androidx.core.splashscreen)
   implementation(libs.androidx.compose.animation)
 
@@ -133,6 +122,7 @@ dependencies {
 
   // Supporting libraries.
   implementation(libs.coil.compose)
+  implementation(libs.coil.network.okhttp)
   implementation(libs.zxing.core)
   implementation(libs.vico.compose)
   implementation(libs.vico.composeM3)
@@ -149,14 +139,9 @@ dependencies {
   androidTestImplementation(libs.androidx.test.uiautomator)
   androidTestImplementation(libs.junit)
 
-  // Authentication only for tests.
-  androidTestImplementation(libs.kotlin.onetimepassword)
-  androidTestImplementation(libs.commons.codec)
-
   // Unit tests.
   testImplementation(libs.junit)
   testImplementation(libs.mockito.core)
-  testImplementation(libs.mockito.inline)
   testImplementation(libs.mockito.kotlin)
   testImplementation(libs.kotlinx.coroutines.test)
 }

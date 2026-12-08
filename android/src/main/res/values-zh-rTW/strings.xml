@@ -176,4 +176,12 @@
 <string name="bottom_sheet_behavior">底部动作条行为</string><string name="fab_transformation_scrim_behavior">浮动按钮转换遮罩行为</string><string name="fab_transformation_sheet_behavior">浮动按钮转换面板行为</string><string name="material_slider_range_end">范围结束</string><string name="material_slider_range_start">范围开始</string><string name="mtrl_exceed_max_badge_number_suffix">+</string><string name="mtrl_picker_cancel">取消</string><string name="switch_warning_dialog_title">警告</string>
     <string name="allow_external_vpn_control">允許其他應用程式控制 VPN</string>
     <string name="allow_external_vpn_control_subtitle">開啟後 Tasker、MacroDroid 等自動化應用程式可透過廣播連線/中斷 VPN 或切換出口節點；關閉時忽略這些廣播。</string>
+    <string name="mdm_debug_policies_active">這些值來自此組建中內建的偵錯原則檔案，而非來自 MDM 提供者。</string>
+    <string name="shortcut_connect_long">連線到 Tailscale</string>
+    <string name="shortcut_connect_short">連線</string>
+    <string name="shortcut_disconnect_long">中斷與 Tailscale 的連線</string>
+    <string name="shortcut_disconnect_short">中斷連線</string>
+    <string name="use_exit_node_intent_not_applied">出口節點變更未生效</string>
+    <string name="use_exit_node_intent_timed_out">出口節點變更逾時</string>
+    <string name="use_exit_node_intent_unknown_error">出口節點變更失敗</string>
 </resources>

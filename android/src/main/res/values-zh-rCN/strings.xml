@@ -305,4 +305,12 @@ Tailscale 是 Tailscale Inc. 的注册商标。"</string>
     <string name="copy_ipv6_address">复制 IPv6 地址</string>
     <string name="allow_external_vpn_control">允许其他应用控制 VPN</string>
     <string name="allow_external_vpn_control_subtitle">开启后 Tasker、MacroDroid 等自动化应用可通过广播连接/断开 VPN 或切换出口节点；关闭时忽略这些广播。</string>
+    <string name="mdm_debug_policies_active">这些值来自此构建中内置的调试策略文件，而非来自 MDM 提供方。</string>
+    <string name="shortcut_connect_long">连接到 Tailscale</string>
+    <string name="shortcut_connect_short">连接</string>
+    <string name="shortcut_disconnect_long">断开与 Tailscale 的连接</string>
+    <string name="shortcut_disconnect_short">断开</string>
+    <string name="use_exit_node_intent_not_applied">出口节点更改未生效</string>
+    <string name="use_exit_node_intent_timed_out">出口节点更改超时</string>
+    <string name="use_exit_node_intent_unknown_error">出口节点更改失败</string>
 </resources>

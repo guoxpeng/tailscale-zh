@@ -3,15 +3,16 @@
 
 package com.tailscale.ipn.ui.viewModel
 
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.tailscale.ipn.App
-import com.tailscale.ipn.ui.localapi.Client
-import com.tailscale.ipn.ui.notifier.Notifier
-import com.tailscale.ipn.ui.util.LoadingIndicator
-import com.tailscale.ipn.ui.util.set
+import com.tailscale.ipn.ui.dataSource.SettingsDataSource
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 
 data class SettingsNav(
     val onNavigateToBugReport: () -> Unit,
@@ -28,63 +29,98 @@ data class SettingsNav(
     val onBackToSettings: () -> Unit,
 )
 
-class SettingsViewModel : IpnViewModel() {
-  // Display name for the logged in user
-  val isAdmin: StateFlow<Boolean> = MutableStateFlow(false)
+class SettingsViewModelFactory(
+    private val dataSource: SettingsDataSource,
+) : ViewModelProvider.Factory {
+  @Suppress("UNCHECKED_CAST")
+  override fun <T : ViewModel> create(modelClass: Class<T>): T {
+    if (modelClass.isAssignableFrom(SettingsViewModel::class.java)) {
+      return SettingsViewModel(dataSource) as T
+    }
+    throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
+  }
+}
+
+class SettingsViewModel(
+    private val dataSource: SettingsDataSource,
+) : ViewModel() {
+  // Display name for the logged-in user
+  val isAdmin: StateFlow<Boolean> =
+      dataSource.netmap
+          .map { it?.SelfNode?.isAdmin ?: false }
+          .stateIn(
+              viewModelScope,
+              SharingStarted.WhileSubscribed(5_000),
+              false,
+          )
+
   // True if tailnet lock is enabled.  nil if not yet known.
-  val tailNetLockEnabled: StateFlow<Boolean?> = MutableStateFlow(null)
+  private val _tailNetLockEnabled = MutableStateFlow<Boolean?>(null)
+  val tailNetLockEnabled: StateFlow<Boolean?> = _tailNetLockEnabled.asStateFlow()
+
   // True if tailscaleDNS is enabled. nil if not yet known.
-  val corpDNSEnabled: StateFlow<Boolean?> = MutableStateFlow(null)
-  val isClientRemoteLoggingEnabled: StateFlow<Boolean> = MutableStateFlow(true)
-  // 分流模式：只路由 Tailscale 流量，其他流量走系统默认路由
-  val isSplitTunnelEnabled: StateFlow<Boolean> = MutableStateFlow(false)
-  // 代理模式：使用 tsnet 代理而不是 VPN
-  val isProxyModeEnabled: StateFlow<Boolean> = MutableStateFlow(false)
-  // 允许其他应用（Tasker 等）通过广播控制 VPN，默认关闭
-  val isExternalVpnControlEnabled: StateFlow<Boolean> = MutableStateFlow(false)
+  val corpDNSEnabled: StateFlow<Boolean?> =
+      dataSource.prefs
+          .map { it?.CorpDNS }
+          .stateIn(
+              viewModelScope,
+              SharingStarted.WhileSubscribed(5_000),
+              null,
+          )
+
+  private val _isClientRemoteLoggingEnabled = MutableStateFlow(true)
+  val isClientRemoteLoggingEnabled: StateFlow<Boolean> = _isClientRemoteLoggingEnabled.asStateFlow()
+
+  // 汉化版定制：分流模式 / 代理模式 / 外部广播控制（默认全关）
+  private val _isSplitTunnelEnabled = MutableStateFlow(false)
+  val isSplitTunnelEnabled: StateFlow<Boolean> = _isSplitTunnelEnabled.asStateFlow()
+
+  private val _isProxyModeEnabled = MutableStateFlow(false)
+  val isProxyModeEnabled: StateFlow<Boolean> = _isProxyModeEnabled.asStateFlow()
+
+  private val _isExternalVpnControlEnabled = MutableStateFlow(false)
+  val isExternalVpnControlEnabled: StateFlow<Boolean> = _isExternalVpnControlEnabled.asStateFlow()
 
   init {
-    isClientRemoteLoggingEnabled.set(App.get().isClientLoggingEnabled())
-    
-    // Load proxy mode setting from SharedPreferences (do NOT auto-start here,
-    // proxy is started/stopped only via toggleProxyMode to avoid blocking UI)
-    val prefs = App.get().getSharedPreferences("proxy_settings", android.content.Context.MODE_PRIVATE)
-    val savedProxyMode = prefs.getBoolean("proxy_mode_enabled", false)
-    isProxyModeEnabled.set(savedProxyMode)
-    isExternalVpnControlEnabled.set(App.get().isExternalVpnControlAllowed())
+    _isClientRemoteLoggingEnabled.value = dataSource.isClientLoggingEnabled()
 
-    viewModelScope.launch {
-      Notifier.netmap.collect { netmap -> isAdmin.set(netmap?.SelfNode?.isAdmin ?: false) }
-    }
+    val app = com.tailscale.ipn.App.get()
+    val prefs = app.getSharedPreferences("proxy_settings", android.content.Context.MODE_PRIVATE)
+    _isProxyModeEnabled.value = prefs.getBoolean("proxy_mode_enabled", false)
+    _isExternalVpnControlEnabled.value = app.isExternalVpnControlAllowed()
 
-    Client(viewModelScope).tailnetLockStatus { result ->
-      result.onSuccess { status -> tailNetLockEnabled.set(status.Enabled) }
-
-      LoadingIndicator.stop()
-    }
-
-    viewModelScope.launch {
-      Notifier.prefs.collect {
-        it?.let { corpDNSEnabled.set(it.CorpDNS) } ?: run { corpDNSEnabled.set(null) }
-      }
+    dataSource.tailnetLockStatus(viewModelScope) { result ->
+      result.onSuccess { status -> _tailNetLockEnabled.value = status.Enabled }
     }
   }
 
   fun toggleIsClientRemoteLoggingEnabled() {
-    isClientRemoteLoggingEnabled.set(!isClientRemoteLoggingEnabled.value)
-    App.get().updateIsClientLoggingEnabled(isClientRemoteLoggingEnabled.value)
+    val enabled = !isClientRemoteLoggingEnabled.value
+    _isClientRemoteLoggingEnabled.value = enabled
+    dataSource.setClientLoggingEnabled(enabled)
   }
 
   fun toggleSplitTunnel() {
-    isSplitTunnelEnabled.set(!isSplitTunnelEnabled.value)
+    _isSplitTunnelEnabled.value = !_isSplitTunnelEnabled.value
   }
 
   fun toggleProxyMode() {
-    isProxyModeEnabled.set(!isProxyModeEnabled.value)
+    val enabled = !_isProxyModeEnabled.value
+    _isProxyModeEnabled.value = enabled
+    val prefs =
+        com.tailscale.ipn.App.get()
+            .getSharedPreferences("proxy_settings", android.content.Context.MODE_PRIVATE)
+    prefs.edit().putBoolean("proxy_mode_enabled", enabled).apply()
+    if (enabled) {
+      com.tailscale.ipn.App.get().startProxy()
+    } else {
+      com.tailscale.ipn.App.get().stopProxy()
+    }
   }
 
   fun toggleExternalVpnControl() {
-    isExternalVpnControlEnabled.set(!isExternalVpnControlEnabled.value)
-    App.get().setExternalVpnControlAllowed(isExternalVpnControlEnabled.value)
+    val enabled = !_isExternalVpnControlEnabled.value
+    _isExternalVpnControlEnabled.value = enabled
+    com.tailscale.ipn.App.get().setExternalVpnControlAllowed(enabled)
   }
 }

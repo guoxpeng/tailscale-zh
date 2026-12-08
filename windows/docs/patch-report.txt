@@ -1,4 +1,4 @@
-源: ClientGUIx64 (29654008 字节)   扩容区 VA=0x143cace08 大小=504
+源: ClientGUIx64 (29764088 字节)   扩容区 VA=0x143cc7e18 大小=488
 
 OK    Connected                        -> 已连接                9->9 字节  副本=1
 OK    Connected. Click for options.    -> 已连接，点击查看           29->24 字节  副本=1  [无静态引用,唯一副本→保长替换]
@@ -10,13 +10,13 @@ OK    Network devices                  -> 网络设备               15->12 字�
 OK    Exit nodes                       -> 出口                 10->6 字节  副本=1
 OK    Preferences                      -> 设置                 11->6 字节  副本=1
 OK    &About…                          -> &关于                9->7 字节  副本=1
-GROW  Exit                             -> 退出                 4->6 字节  新VA=0x143cace08  改动=1
+GROW  Exit                             -> 退出                 4->6 字节  新VA=0x143cc7e18  改动=1
 OK    My devices                       -> 设备                 10->6 字节  副本=1
 OK    None                             -> 无                  4->3 字节  副本=1
 OK    Recommended:                     -> 推荐:                13->8 字节  副本=1
 OK    Tailnet exit nodes               -> Tailnet 出口         18->14 字节  副本=1
 OK    Allow local network access       -> 允许本地网络访问           26->24 字节  副本=1
-GROW  Run exit node...                 -> 运行出口节点             16->18 字节  新VA=0x143cace0e  改动=1
+GROW  Run exit node...                 -> 运行出口节点             16->18 字节  新VA=0x143cc7e1e  改动=1
 OK    &Add another account...          -> &添加其他账号...         23->22 字节  副本=1
 OK    Admin &console...                -> 管理&控制台             17->16 字节  副本=1
 OK    Log &out                         -> 注销                 8->6 字节  副本=1
@@ -35,7 +35,7 @@ OK    Tailscale: Starting...           -> Tailscale: 启动中     22->20 字节
 OK    Confirm unattended mode          -> 确认无人值守             23->18 字节  副本=1
 OK    You're all set                   -> 全部就绪               14->12 字节  副本=1
 OK    unknown device                   -> 未知设备               14->12 字节  副本=1
-GROW  Run exit node?                   -> 运行出口节点?            14->19 字节  新VA=0x143cace20  改动=1
+GROW  Run exit node?                   -> 运行出口节点?            14->19 字节  新VA=0x143cc7e30  改动=1
 OK    Best Available                   -> 最佳可用               14->12 字节  副本=1
 OK    Remote Desktop                   -> 远程桌面               14->12 字节  副本=1
 OK    Tagged devices                   -> 标签设备               14->12 字节  副本=1
@@ -46,36 +46,35 @@ OK    IP address                       -> IP 地址              10->9 字节  �
 OK    Managed by                       -> 管理方                10->9 字节  副本=1
 OK    Expiration                       -> 有效期                10->9 字节  副本=1
 OK    Web client                       -> 网页端                10->9 字节  副本=1
-GROW  Bug report...                    -> 问题反馈...            13->15 字节  新VA=0x143cace33  改动=1
-GROW  Open with...                     -> 打开方式...            12->15 字节  新VA=0x143cace42  改动=1
+GROW  Bug report...                    -> 问题反馈...            13->15 字节  新VA=0x143cc7e43  改动=1
+GROW  Open with...                     -> 打开方式...            12->15 字节  新VA=0x143cc7e52  改动=1
 OK    Update Tailscale                 -> 更新 Tailscale       16->16 字节  副本=1
 OK    Send with Tailscale              -> Tailscale 发送       19->16 字节  副本=1
 OK    Recently Used                    -> 最近使用               13->12 字节  副本=1
 OK    &Renew session...                -> &续期会话...           17->16 字节  副本=1
 OK    &Update available...             -> &有更新可用...          20->19 字节  副本=1
-GROW  Use &Notepad for URLs            -> 用&记事本打开链接          21->25 字节  新VA=0x143cace51  改动=1
+GROW  Use &Notepad for URLs            -> 用&记事本打开链接          21->25 字节  新VA=0x143cc7e61  改动=1
 OK    Start &Onboarding Test...        -> 开始&入门测试...         25->22 字节  副本=1
 OK    All Services                     -> 所有服务               12->12 字节  副本=1
-GROW  Location-based exit nodes        -> 基于位置的出口节点          25->27 字节  新VA=0x143cace6a  改动=1
+GROW  Location-based exit nodes        -> 基于位置的出口节点          25->27 字节  新VA=0x143cc7e7a  改动=1
 OK    No exit node available           -> 无可用出口节点            22->21 字节  副本=1
-GROW  No files to send                 -> 无文件可发送             16->18 字节  新VA=0x143cace85  改动=1
-GROW  Ready to send 1 file             -> 准备发送 1 个文件         20->24 字节  新VA=0x143cace97  改动=1
-GROW  Ready to send %d files           -> 准备发送 %d 个文件        22->25 字节  新VA=0x143caceaf  改动=1
+GROW  No files to send                 -> 无文件可发送             16->18 字节  新VA=0x143cc7e95  改动=1
+GROW  Ready to send 1 file             -> 准备发送 1 个文件         20->24 字节  新VA=0x143cc7ea7  改动=1
+GROW  Ready to send %d files           -> 准备发送 %d 个文件        22->25 字节  新VA=0x143cc7ebf  改动=1
 OK    Connecting...                    -> 连接中...             13->12 字节  副本=1
 OK    Connection lost                  -> 连接已断开              15->15 字节  副本=1
-OK    Connection State                 -> 连接状态               16->12 字节  副本=1
 OK    You are logged out.              -> 您已注销。              19->15 字节  副本=1
-GROW  You're up to date.               -> 已是最新版本。            18->21 字节  新VA=0x143cacec8  改动=1
+GROW  You're up to date.               -> 已是最新版本。            18->21 字节  新VA=0x143cc7ed8  改动=1
 OK    Unknown profile                  -> 未知配置               15->12 字节  副本=1
 OK    Unable to set up tray            -> 无法初始化托盘            21->21 字节  副本=1
-GROW   Click to reauth.                ->  点击重新认证。           17->22 字节  新VA=0x143cacedd  改动=1
-GROW  Tailscale: %s.                   -> Tailscale: %s。     14->16 字节  新VA=0x143cacef3  改动=1
+GROW   Click to reauth.                ->  点击重新认证。           17->22 字节  新VA=0x143cc7eed  改动=1
+GROW  Tailscale: %s.                   -> Tailscale: %s。     14->16 字节  新VA=0x143cc7f03  改动=1
 OK    Tailscale: Please log in.        -> Tailscale: 请登录。    25->23 字节  副本=1
 OK    Tailscale: Disconnected. Click to connect. -> Tailscale: 未连接，点击连接 42->35 字节  副本=1
-GROW  Tailscale: in use by other user  -> Tailscale: 其他用户正在使用 31->35 字节  新VA=0x143cacf03  改动=1
+GROW  Tailscale: in use by other user  -> Tailscale: 其他用户正在使用 31->35 字节  新VA=0x143cc7f13  改动=1
 OK    Tailscale: A tailnet administrator has not signed this device. -> Tailscale: 网络管理员尚未签署此设备。 62->50 字节  副本=1
 OK    Tailscale: Server has not approved this device. -> Tailscale: 服务器尚未批准此设备。 47->44 字节  副本=1
-GROW  Tailscale Error                  -> Tailscale 错误       15->16 字节  新VA=0x143cacf26  改动=2
+GROW  Tailscale Error                  -> Tailscale 错误       15->16 字节  新VA=0x143cc7f36  改动=2
 OK    Tailscale Update Available       -> Tailscale 有可用更新    26->25 字节  副本=1
 OK    Tailscale Authentication Needed  -> Tailscale 需要认证     31->22 字节  副本=1
 OK    Click the Tailscale icon to log in. -> 点击 Tailscale 图标登录。 35->32 字节  副本=1
@@ -104,7 +103,7 @@ OK    No update information available. -> 无可用更新信息。           32-
 OK    Removing WinTun driver...        -> 移除 WinTun 驱动...    25->23 字节  副本=1
 OK    the tray icon is hidden by the system settings. -> 托盘图标已被系统设置隐藏。      47->39 字节  副本=1
 OK    Admin Approval Needed            -> 需要管理员批准            21->21 字节  副本=1
-GROW  Admin Signing Needed             -> 需要管理员签署            20->21 字节  新VA=0x143cacf36  改动=1
+GROW  Admin Signing Needed             -> 需要管理员签署            20->21 字节  新VA=0x143cc7f46  改动=1
 OK    Are you sure you want to enable Unattended Mode?
 
 In Unattended Mode, Tailscale keeps running (as your identity) when you log out of Windows and keeps running even if the machine reboots or a different user logs in. Use the Tailscale CLI to use ACL Tags and run as a non-user account. -> 确定要启用无人值守模式？
@@ -129,10 +128,10 @@ OK    A security update from version %s to %s is available. Run `tailscale updat
 OK    Tailscale could not connect to the relay server with ID '%s'. Your Internet connection might be down, or the server might be temporarily unavailable. -> Tailscale 无法连接 ID 为 '%s' 的中继服务器。可能是网络中断，或服务器暂时不可用。 149->110 字节  副本=1
 OK    Tailscale could not connect to the '%s' relay server. Your Internet connection might be down, or the server might be temporarily unavailable. -> Tailscale 无法连接中继服务器 '%s'。可能是网络中断，或服务器暂时不可用。 141->99 字节  副本=1
 OK    You have enabled a non-default log target. Doing without being told to by Tailscale staff or your network administrator will make getting support difficult. -> 您已启用非默认的日志目标。若非 Tailscale 官方或网络管理员要求，请不要这样做，否则会给技术支持带来困难。 156->149 字节  副本=1
-GROW  E&xit                            -> 退出(&X)             5->10 字节  新VA=0x143cacf4b  改动=1
+GROW  E&xit                            -> 退出(&X)             5->10 字节  新VA=0x143cc7f5b  改动=1
 OK    &Settings                        -> &设置                9->7 字节  副本=1
-GROW  &Open Tailscale                  -> &打开 Tailscale      15->17 字节  新VA=0x143cacf55  改动=1
-GROW  Open                             -> 打开                 4->6 字节  新VA=0x143cacf66  改动=2
+GROW  &Open Tailscale                  -> &打开 Tailscale      15->17 字节  新VA=0x143cc7f65  改动=1
+GROW  Open                             -> 打开                 4->6 字节  新VA=0x143cc7f76  改动=2
 OK    The Tailscale service not installed on this machine -> 本机未安装 Tailscale 服务 51->32 字节  副本=1
 OK    The Tailscale service is stopped -> Tailscale 服务已停止    32->25 字节  副本=1
 OK    Failed connecting to the Tailscale service to query its state -> 无法连接 Tailscale 服务，无法获取其状态 61->53 字节  副本=1
@@ -153,48 +152,50 @@ OK    Tailscale makes it easy to securely connect
 all your team's devices together in minutes. -> Tailscale 让你在几分钟内安全地连接团队所有设备。 88->67 字节  副本=1
 OK    Don't have an account? <a href="https://login.tailscale.com/start">Sign up</a> -> 还没有账号？<a href="https://login.tailscale.com/start">注册</a> 78->72 字节  副本=1
 
-保长替换: 120 条    扩容: 19 条    未处理: 0 条
+保长替换: 119 条    扩容: 19 条    未处理: 1 条
+   SKIP [no-ref(1副本)] Connection State -> 连接状态
 
 跨字面量告警（只提示，不影响产物）:
-  WARN  Tailscale Start/Stop           @VA=0x14092ce70 内部还有 1 处引用点（偏移 +10），疑似跨字面量匹配，请人工复核
+  WARN  Tailscale Start/Stop           @VA=0x140937ea3 内部还有 1 处引用点（偏移 +10），疑似跨字面量匹配，请人工复核
 
 因「声明长度不符」被拒（重叠字面量保护）:
-  REJECT Connected                      @0x92dd4b(VA=0x14092ef4b) 声明长度=[12] != 9
-  REJECT Preferences                    @0x9311fa(VA=0x1409323fa) 声明长度=[15] != 11
-  REJECT Exit                           @0x92bc02(VA=0x14092ce02) 声明长度=[10] != 4
-  REJECT Exit                           @0x92bc0c(VA=0x14092ce0c) 声明长度=[10] != 4
-  REJECT Exit                           @0x92bc98(VA=0x14092ce98) 声明长度=[10] != 4
-  REJECT Exit                           @0x92d210(VA=0x14092e410) 声明长度=[11] != 4
-  REJECT Exit                           @0x92f4a2(VA=0x1409306a2) 声明长度=[13] != 4
-  REJECT Exit                           @0x9311eb(VA=0x1409323eb) 声明长度=[15] != 4
-  REJECT Exit                           @0x93a8af(VA=0x14093baaf) 声明长度=[22] != 4
-  REJECT Exit                           @0x93a8db(VA=0x14093badb) 声明长度=[22] != 4
-  REJECT Recommended:                   @0x93be86(VA=0x14093d086) 声明长度=[23] != 13
-  REJECT Managed by                     @0x92ee63(VA=0x140930063) 声明长度=[13] != 10
-  REJECT Update Tailscale               @0x933b9f(VA=0x140934d9f) 声明长度=[17] != 16
-  REJECT You are logged out.            @0x95a2fa(VA=0x14095b4fa) 声明长度=[48] != 19
-  REJECT A security update from version %s to %s is available. @0x96c452(VA=0x14096d652) 声明长度=[124] != 53
-  REJECT An update from version %s to %s is available. @0x96bc68(VA=0x14096ce68) 声明长度=[116] != 45
-  REJECT Open                           @0x928a12(VA=0x140929c12) 声明长度=[7] != 4
-  REJECT Open                           @0x92c1f2(VA=0x14092d3f2) 声明长度=[10] != 4
-  REJECT Open                           @0x92c1fc(VA=0x14092d3fc) 声明长度=[10] != 4
-  REJECT Open                           @0x92c206(VA=0x14092d406) 声明长度=[10] != 4
-  REJECT Open                           @0x92d181(VA=0x14092e381) 声明长度=[11] != 4
-  REJECT Open                           @0x92dd03(VA=0x14092ef03) 声明长度=[12] != 4
-  REJECT Open                           @0x92dd27(VA=0x14092ef27) 声明长度=[12] != 4
-  REJECT Open                           @0x92e37b(VA=0x14092f57b) 声明长度=[12] != 4
-  REJECT Open                           @0x92f121(VA=0x140930321) 声明长度=[13] != 4
-  REJECT Open                           @0x92f1a3(VA=0x1409303a3) 声明长度=[13] != 4
-  REJECT Open                           @0x92f84a(VA=0x140930a4a) 声明长度=[13] != 4
-  REJECT Open                           @0x930649(VA=0x140931849) 声明长度=[14] != 4
-  REJECT Open                           @0x9317b8(VA=0x1409329b8) 声明长度=[15] != 4
-  REJECT Open                           @0x931ede(VA=0x1409330de) 声明长度=[15] != 4
-  REJECT Open                           @0x932c60(VA=0x140933e60) 声明长度=[16] != 4
-  REJECT Open                           @0x932cf0(VA=0x140933ef0) 声明长度=[16] != 4
-  REJECT Open                           @0x934f49(VA=0x140936149) 声明长度=[18] != 4
-  REJECT Open                           @0x9364e2(VA=0x1409376e2) 声明长度=[19] != 4
-  REJECT Open                           @0x936a3a(VA=0x140937c3a) 声明长度=[19] != 4
-  REJECT Open                           @0x93a1ef(VA=0x14093b3ef) 声明长度=[21] != 4
-  REJECT Failed connecting to the Tailscale service @0x9590b7(VA=0x14095a2b7) 声明长度=[47] != 42
+  REJECT Connected                      @0x938fbc(VA=0x140939fbc) 声明长度=[12] != 9
+  REJECT Preferences                    @0x93c4bb(VA=0x14093d4bb) 声明长度=[15] != 11
+  REJECT Exit                           @0x936e35(VA=0x140937e35) 声明长度=[10] != 4
+  REJECT Exit                           @0x936e3f(VA=0x140937e3f) 声明长度=[10] != 4
+  REJECT Exit                           @0x936ecb(VA=0x140937ecb) 声明长度=[10] != 4
+  REJECT Exit                           @0x938476(VA=0x140939476) 声明长度=[11] != 4
+  REJECT Exit                           @0x93a713(VA=0x14093b713) 声明长度=[13] != 4
+  REJECT Exit                           @0x93c4ac(VA=0x14093d4ac) 声明长度=[15] != 4
+  REJECT Exit                           @0x945be6(VA=0x140946be6) 声明长度=[22] != 4
+  REJECT Exit                           @0x945c12(VA=0x140946c12) 声明长度=[22] != 4
+  REJECT Recommended:                   @0x9471d3(VA=0x1409481d3) 声明长度=[23] != 13
+  REJECT Managed by                     @0x93a0d4(VA=0x14093b0d4) 声明长度=[13] != 10
+  REJECT Update Tailscale               @0x93ee61(VA=0x14093fe61) 声明长度=[17] != 16
+  REJECT Connection State               @0x94029b(VA=0x14094129b) 声明长度=[18] != 16
+  REJECT You are logged out.            @0x965885(VA=0x140966885) 声明长度=[48] != 19
+  REJECT A security update from version %s to %s is available. @0x977a8e(VA=0x140978a8e) 声明长度=[124] != 53
+  REJECT An update from version %s to %s is available. @0x9772a4(VA=0x1409782a4) 声明长度=[116] != 45
+  REJECT Open                           @0x933c15(VA=0x140934c15) 声明长度=[7] != 4
+  REJECT Open                           @0x937439(VA=0x140938439) 声明长度=[10] != 4
+  REJECT Open                           @0x937443(VA=0x140938443) 声明长度=[10] != 4
+  REJECT Open                           @0x93744d(VA=0x14093844d) 声明长度=[10] != 4
+  REJECT Open                           @0x9383e7(VA=0x1409393e7) 声明长度=[11] != 4
+  REJECT Open                           @0x938f74(VA=0x140939f74) 声明长度=[12] != 4
+  REJECT Open                           @0x938f98(VA=0x140939f98) 声明长度=[12] != 4
+  REJECT Open                           @0x9395ec(VA=0x14093a5ec) 声明长度=[12] != 4
+  REJECT Open                           @0x93a392(VA=0x14093b392) 声明长度=[13] != 4
+  REJECT Open                           @0x93a414(VA=0x14093b414) 声明长度=[13] != 4
+  REJECT Open                           @0x93aae2(VA=0x14093bae2) 声明长度=[13] != 4
+  REJECT Open                           @0x93b8fc(VA=0x14093c8fc) 声明长度=[14] != 4
+  REJECT Open                           @0x93ca79(VA=0x14093da79) 声明长度=[15] != 4
+  REJECT Open                           @0x93d19f(VA=0x14093e19f) 声明长度=[15] != 4
+  REJECT Open                           @0x93df21(VA=0x14093ef21) 声明长度=[16] != 4
+  REJECT Open                           @0x93dfb1(VA=0x14093efb1) 声明长度=[16] != 4
+  REJECT Open                           @0x94020b(VA=0x14094120b) 声明长度=[18] != 4
+  REJECT Open                           @0x9417c8(VA=0x1409427c8) 声明长度=[19] != 4
+  REJECT Open                           @0x941d20(VA=0x140942d20) 声明长度=[19] != 4
+  REJECT Open                           @0x945526(VA=0x140946526) 声明长度=[21] != 4
+  REJECT Failed connecting to the Tailscale service @0x964671(VA=0x140965671) 声明长度=[47] != 42
 
-输出: work/v1047-v8/tailscale-ipn.zh.exe (29654008 字节)  改变字节数=4881  扩容区已用 356/504
+输出: D:/project/tailscale-pc/work/up106/build1106\tailscale-ipn.zh.exe (29764088 字节)  改变字节数=4865  扩容区已用 356/488
